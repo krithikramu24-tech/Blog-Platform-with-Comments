@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — Blog Platform with Comments</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================
+       HEADER
+       ========================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#feed" class="brand-logo" data-route="feed">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+          </span>
+          <span class="brand-name">Inkwell</span>
+        </a>
+
+        <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-link active" data-route="feed">Articles</button>
+          <button type="button" id="nav-my-posts-btn" class="nav-link hidden" data-route="my-posts">My Posts</button>
+          <button type="button" class="nav-link" data-route="api-inspector">API &amp; DB Log</button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button type="button" id="theme-toggle-btn" class="icon-btn" title="Toggle theme" aria-label="Toggle light or dark theme">
+          <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" id="write-post-btn" class="btn btn-primary btn-sm" aria-label="Write Post">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="write-label">Write Post</span>
+        </button>
+
+        <div id="auth-header-slot">
+          <button type="button" id="open-auth-btn" class="btn btn-secondary btn-sm">Sign In</button>
+        </div>
+
+        <div id="user-header-slot" class="user-menu hidden">
+          <div class="user-chip">
+            <span class="avatar" id="header-avatar">U</span>
+            <div class="user-chip-meta">
+              <strong id="header-user-name">User</strong>
+              <span id="header-user-role" class="role-pill role-user">Author</span>
+            </div>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       MAIN WORKSPACE
+       ========================= -->
+  <main class="container">
+    <!-- VIEW 1: ARTICLES FEED & MY POSTS -->
+    <section id="view-feed" class="view-section">
+      <div id="feed-hero" class="hero-banner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Community Publishing &amp; Discussions</span>
+          <h1>Ideas worth reading, built for thoughtful conversation.</h1>
+          <p>Publish long-form posts, organize topics with tags, and engage readers through threaded comments and reactions.</p>
+          <div class="hero-actions">
+            <button type="button" id="hero-write-btn" class="btn btn-primary">Start Writing</button>
+            <button type="button" id="hero-demo-admin-btn" class="btn btn-secondary">Demo Admin Login</button>
+            <button type="button" id="hero-demo-author-btn" class="btn btn-secondary">Demo Author Login</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-card">
+            <strong id="stat-posts">0</strong>
+            <span>Published Posts</span>
+          </div>
+          <div class="hero-stat-card">
+            <strong id="stat-comments">0</strong>
+            <span>Total Comments</span>
+          </div>
+          <div class="hero-stat-card">
+            <strong id="stat-authors">0</strong>
+            <span>Contributors</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="my-posts-header" class="section-header hidden">
+        <div>
+          <h2>My Posts &amp; Drafts</h2>
+          <p>Manage articles you have published or saved as drafts.</p>
+        </div>
+        <button type="button" id="my-posts-new-btn" class="btn btn-primary btn-sm">New Post</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="feed-search" placeholder="Search articles by title, content, tag, or author..." aria-label="Search articles" />
+        </div>
+
+        <div id="category-chips" class="category-chips" role="group" aria-label="Filter by category"></div>
+
+        <select id="feed-sort" class="sort-select" aria-label="Sort articles">
+          <option value="newest">Sort: Newest</option>
+          <option value="likes">Most Liked</option>
+          <option value="comments">Most Commented</option>
+        </select>
+      </div>
+
+      <div id="posts-grid" class="posts-grid"></div>
+      <div id="feed-empty" class="empty-state hidden">
+        <p>No blog posts match your current search or filter.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ARTICLE READER + COMMENTS -->
+    <section id="view-article" class="view-section hidden">
+      <div class="article-topbar">
+        <button type="button" id="back-to-feed-btn" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Articles</span>
+        </button>
+        <div id="article-owner-actions" class="article-owner-actions"></div>
+      </div>
+
+      <article id="article-container" class="article-shell"></article>
+
+      <section class="comments-panel" aria-label="Comments section">
+        <div class="comments-header">
+          <h2 id="comments-heading">Comments (0)</h2>
+        </div>
+
+        <form id="comment-form" class="comment-composer" novalidate>
+          <div id="comment-form-error" class="form-alert hidden" role="alert"></div>
+          <textarea id="comment-input" rows="3" placeholder="Share your perspective or ask the author a question..." required></textarea>
+          <div class="comment-composer-foot">
+            <span id="comment-auth-hint" class="input-hint">Sign in to join the conversation.</span>
+            <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+          </div>
+        </form>
+
+        <div id="comments-list" class="comments-list"></div>
+      </section>
+    </section>
+
+    <!-- VIEW 3: API & DB INSPECTOR -->
+    <section id="view-api-inspector" class="view-section hidden">
+      <div class="section-header">
+        <div>
+          <h2>RESTful API &amp; Database Inspector</h2>
+          <p>Live log of REST API operations and persisted client-side tables (<code>posts</code>, <code>comments</code>, <code>users</code>).</p>
+        </div>
+        <button type="button" id="clear-api-log-btn" class="btn btn-secondary btn-sm">Clear API Log</button>
+      </div>
+
+      <div class="inspector-grid">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h3>Recent REST Requests</h3>
+          </div>
+          <ul id="api-log-list" class="api-log-list"></ul>
+        </div>
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <h3>Database Table Snapshot</h3>
+            <select id="db-table-select" class="sort-select" aria-label="Select database table">
+              <option value="posts">posts</option>
+              <option value="comments">comments</option>
+              <option value="users">users (sanitized)</option>
+            </select>
+          </div>
+          <pre id="db-snapshot-pre" class="db-snapshot"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       AUTH MODAL
+       ========================= -->
+  <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">Sign In to Inkwell</h2>
+        <button type="button" id="close-auth-modal-btn" class="icon-btn" aria-label="Close sign-in modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="auth-tab-login" class="auth-tab active">Sign In</button>
+          <button type="button" id="auth-tab-register" class="auth-tab">Register</button>
+        </div>
+
+        <div class="demo-login-bar">
+          <span>1-Click Demo:</span>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-email="maya@inkwell.dev">Admin</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-email="devon@inkwell.dev">Author</button>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div id="login-error" class="form-alert hidden" role="alert"></div>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="devon@inkwell.dev" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+            <small class="input-hint">Demo password: <code>Demo@123</code></small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <form id="register-form" class="hidden" novalidate>
+          <div id="register-error" class="form-alert hidden" role="alert"></div>
+          <div class="form-group">
+            <label for="register-name">Display Name</label>
+            <input type="text" id="register-name" required minlength="2" placeholder="Jordan Blake" />
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" required placeholder="jordan@example.com" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <input type="password" id="register-password" required minlength="6" placeholder="Min. 6 chars" />
+            </div>
+            <div class="form-group">
+              <label for="register-role">Role</label>
+              <select id="register-role">
+                <option value="author" selected>Author (Publish &amp; Comment)</option>
+                <option value="admin">Admin (Moderator)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       CREATE / EDIT POST MODAL
+       ========================= -->
+  <div id="post-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="post-modal-title">Write New Article</h2>
+        <button type="button" id="close-post-modal-btn" class="icon-btn" aria-label="Close post editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="post-form" class="modal-body" novalidate>
+        <input type="hidden" id="post-id" />
+        <div id="post-form-error" class="form-alert hidden" role="alert"></div>
+
+        <div class="form-group">
+          <label for="post-title">Article Title <span class="required">*</span></label>
+          <input type="text" id="post-title" required maxlength="120" placeholder="e.g. Designing Resilient REST APIs in Vanilla JavaScript" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="post-category">Category</label>
+            <select id="post-category">
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Tutorials">Tutorials</option>
+              <option value="Product">Product</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="post-status">Visibility</label>
+            <select id="post-status">
+              <option value="published" selected>Published</option>
+              <option value="draft">Save as Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-tags">Tags (comma-separated)</label>
+          <input type="text" id="post-tags" placeholder="javascript, architecture, web" />
+        </div>
+
+        <div class="form-group">
+          <label for="post-content">Content <span class="required">*</span></label>
+          <textarea id="post-content" rows="9" required placeholder="Write your article here... Supports headings (## Heading), bullet lists (- item), **bold**, and `inline code`."></textarea>
+        </div>
+
+        <div class="modal-footer-inline">
+          <button type="button" id="cancel-post-modal-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Article</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================
+       DELETE CONFIRM MODAL
+       ========================= -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="confirm-title">Delete Post</h2>
+        <button type="button" id="close-confirm-btn" class="icon-btn" aria-label="Close confirmation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Are you sure you want to delete this post and all of its comments?</p>
+        <div class="modal-footer-inline">
+          <button type="button" id="cancel-confirm-btn" class="btn btn-ghost">Cancel</button>
+          <button type="button" id="accept-confirm-btn" class="btn btn-danger">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/db.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
